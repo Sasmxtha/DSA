@@ -1,10 +1,10 @@
 class Solution:
     def find(self,n,nums):
-        l=[]
+        l=set()
         for i in nums:
-            if i in n and i not in set(l):
-                l.append(i)
-        return l
+            if i in n and i not in l:
+                l.add(i)
+        return list(l)
     def intersection(self, nums1: List[int], nums2: List[int]) -> List[int]:
         if len(nums1)>len(nums2):
             return self.find(set(nums1),nums2)
