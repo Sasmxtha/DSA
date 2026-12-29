@@ -3,16 +3,16 @@ class Solution {
         Set<Integer> set=new HashSet<>();
         int count=0;
         int l=0;
-        for(int i=0;i<nums.length;i++){
-            if(!set.contains(nums[i])){
-                
-                set.add(nums[i]);
-                nums[l]=nums[i];
-                l++;
-                
-                
+        int r=1;
+        while(r<nums.length){
+            if(nums[l]==nums[r]){
+                r++;continue;
             }
+            l++;
+            nums[l]=nums[r];
+            r++;
         }
+        l++;
         return l;
     }
 }
